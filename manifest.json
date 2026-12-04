@@ -1,0 +1,76 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Ad Shield"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "enabled": true,
+        "id": "ads",
+        "path": "rules-ads.json"
+      },
+      {
+        "enabled": true,
+        "id": "trackers",
+        "path": "rules-trackers.json"
+      },
+      {
+        "enabled": true,
+        "id": "social",
+        "path": "rules-social.json"
+      },
+      {
+        "enabled": true,
+        "id": "popups",
+        "path": "rules-popups.json"
+      },
+      {
+        "enabled": true,
+        "id": "privacy",
+        "path": "rules-privacy.json"
+      }
+    ]
+  },
+  "description": "Blocks ads, pop-ups, trackers and cookie notices. Per-site controls, filter lists, element picker, custom filters and a filtering log. No account, no data sent anywhere.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Ad Shield",
+  "options_page": "options.html",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "tabs"
+  ],
+  "version": "2.3.4"
+}

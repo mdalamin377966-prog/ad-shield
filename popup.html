@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 320px; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f1f18; color: #e9edef; animation: fadeSlide .28s ease both; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 8px; }
+  .head img { width: 30px; height: 30px; border-radius: 7px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .head img:hover { transform: scale(1.12) rotate(-5deg); }
+  .head h1 { font-size: 16px; font-weight: 700; }
+  .head p { font-size: 11px; color: #8fb8a2; word-break: break-all; }
+  .power { display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); margin: 12px 16px 0; padding: 13px 14px; border: none; border-radius: 14px; cursor: pointer; text-align: left; font-family: inherit; transition: background .3s ease, box-shadow .3s ease, transform .15s ease; }
+  .power:active { transform: scale(.97); }
+  .power .power-text { flex: 1; min-width: 0; }
+  .power .power-text b { display: block; font-size: 15px; font-weight: 700; }
+  .power .power-text small { display: block; font-size: 11px; margin-top: 2px; opacity: .85; }
+  .power .power-pill { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; padding: 5px 10px; border-radius: 999px; transition: background .3s ease, color .3s ease; }
+  .power.on { background: linear-gradient(135deg, #1a9e66, #22c55e); color: #fff; animation: glowPulse 2.4s ease-in-out infinite; }
+  .power.on .power-pill { background: rgba(255,255,255,.95); color: #15803d; }
+  .power.off { background: rgba(255,255,255,.07); color: #9fb3a8; animation: none; }
+  .power.off .power-pill { background: #ef4444; color: #fff; }
+  .power.off svg { opacity: .55; }
+  @keyframes glowPulse { 0%,100% { box-shadow: 0 6px 20px rgba(34,197,94,.35); } 50% { box-shadow: 0 6px 30px rgba(34,197,94,.6); } }
+  .count { text-align: center; padding: 8px 0 2px; }
+  .count b { font-size: 34px; color: #4ade80; display: inline-block; }
+  .count b.pop { animation: pop .35s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  .count span { display: block; font-size: 12px; color: #aebac1; margin-top: 2px; }
+  .section { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8fb8a2; padding: 12px 16px 6px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px; margin: 2px 6px; border-top: 1px solid rgba(255,255,255,.06); border-radius: 10px; font-size: 13px; gap: 10px; transition: background .18s ease, transform .18s ease, opacity .2s ease; }
+  .row:hover { background: rgba(255,255,255,.06); transform: translateX(2px); }
+  .row small { display: block; color: #aebac1; font-size: 11px; margin-top: 2px; }
+  .row.off { opacity: .45; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; cursor: pointer; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #3a4a42; border-radius: 999px; transition: background .25s ease, box-shadow .2s ease; }
+  .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease; }
+  .switch:hover .slider { box-shadow: 0 0 0 4px rgba(74,222,128,.16); }
+  .switch input:checked + .slider { background: #1a9e66; }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+  .actions { display: flex; gap: 8px; padding: 12px 16px 6px; }
+  .actions button { flex: 1; padding: 9px 6px; border: none; border-radius: 9px; font-size: 12px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .actions button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+  .actions button:active { transform: translateY(0) scale(.96); }
+  .primary { background: #1a9e66; color: #fff; }
+  .primary:hover { background: #22b573; }
+  .ghost { background: rgba(255,255,255,.08); color: #e9edef; }
+  .ghost:hover { background: rgba(255,255,255,.14); }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 14px; font-size: 11px; color: #8fb8a2; }
+  .foot a { color: #4ade80; cursor: pointer; text-decoration: none; transition: color .15s ease; }
+  .foot a:hover { color: #86efac; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon48.png" alt="">
+    <div><h1>Ad Shield</h1><p id="site">—</p></div>
+  </div>
+  <button class="power on" id="powerBtn">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="power-text"><b id="powerTitle">Ad Block ON</b><small id="powerSub">Blocking ads on this site</small></span>
+    <span class="power-pill" id="powerPill">ON</span>
+  </button>
+  <div class="count"><b id="count">0</b><span id="countLabel">blocked on this site</span></div>
+
+  <div class="section">Blocking on this site</div>
+  <div class="row" id="rowAds">
+    <div>Ads<small>Banner, video and text ads</small></div>
+    <label class="switch"><input type="checkbox" id="tAds" checked><span class="slider"></span></label>
+  </div>
+  <div class="row" id="rowTrackers">
+    <div>Trackers<small>Analytics and fingerprinting</small></div>
+    <label class="switch"><input type="checkbox" id="tTrackers" checked><span class="slider"></span></label>
+  </div>
+  <div class="row" id="rowSocial">
+    <div>Social widgets<small>Share buttons and embeds</small></div>
+    <label class="switch"><input type="checkbox" id="tSocial" checked><span class="slider"></span></label>
+  </div>
+  <div class="row" id="rowPopups">
+    <div>Pop-ups<small>Unwanted windows and tabs</small></div>
+    <label class="switch"><input type="checkbox" id="tPopups" checked><span class="slider"></span></label>
+  </div>
+  <div class="row">
+    <div>Allow this site<small>Turn off all blocking here</small></div>
+    <label class="switch"><input type="checkbox" id="tAllow"><span class="slider"></span></label>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="pick">Block an element</button>
+    <button class="ghost" id="settings">Settings</button>
+  </div>
+  <div class="foot"><span id="listsInfo"></span><span><a id="reportBug">Report a bug</a> &nbsp;·&nbsp; <a id="reset">Reset counter</a></span></div>
+  <script src="popup.js"></script>
+</body>
+</html>

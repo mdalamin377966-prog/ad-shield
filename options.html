@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ad Shield — Settings</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f1f18; color: #e9edef; max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; animation: fadeIn .3s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  header img { width: 44px; height: 44px; border-radius: 10px; }
+  header h1 { font-size: 22px; }
+  header p { color: #8fb8a2; font-size: 13px; margin-top: 2px; }
+  h2 { font-size: 15px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 6px 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+  .card:hover { border-color: rgba(74,222,128,.28); box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px; margin: 0 -6px; border-top: 1px solid rgba(255,255,255,.06); border-radius: 8px; transition: background .18s ease, transform .18s ease; }
+  .row:hover { background: rgba(255,255,255,.05); transform: translateX(2px); }
+  .row:first-child { border-top: none; }
+  .row b { font-size: 14px; font-weight: 600; }
+  .row small { display: block; color: #aebac1; font-size: 12px; margin-top: 2px; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; cursor: pointer; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #3a4a42; border-radius: 999px; transition: background .25s ease, box-shadow .2s ease; }
+  .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+  .switch:hover .slider { box-shadow: 0 0 0 4px rgba(74,222,128,.16); }
+  .switch input:checked + .slider { background: #1a9e66; }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+  .mini { font-size: 12px; padding: 4px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: #e9edef; cursor: pointer; transition: background .15s ease, transform .15s ease, box-shadow .15s ease; }
+  .mini:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+  .mini:active { transform: scale(.95); }
+  .mini.danger { border-color: rgba(220,80,80,.5); color: #ff9a9a; }
+  .addrow { display: flex; gap: 8px; padding: 12px 0; }
+  input[type=text] { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: #e9edef; font-size: 13px; }
+  input[type=text]::placeholder { color: #7d8f85; }
+  button.add { padding: 9px 16px; border: none; border-radius: 8px; background: #1a9e66; color: #fff; font-size: 13px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  button.add:hover { background: #22b573; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  button.add:active { transform: scale(.96); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 6px; text-align: left; border-top: 1px solid rgba(255,255,255,.06); transition: background .18s ease; }
+  tr:hover td { background: rgba(255,255,255,.045); }
+  th { color: #8fb8a2; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td.site { word-break: break-all; }
+  td input[type=checkbox] { width: 16px; height: 16px; accent-color: #1a9e66; }
+  .empty { color: #aebac1; font-size: 13px; padding: 12px 0; }
+  .statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 14px; text-align: center; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .stat:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.32); border-color: rgba(74,222,128,.3); }
+  .stat b { display: block; font-size: 26px; color: #4ade80; }
+  .stat span { font-size: 12px; color: #aebac1; }
+  .log { font-size: 12px; max-height: 260px; overflow-y: auto; }
+  .log div { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.05); }
+  .log div:first-child { border-top: none; }
+  .log .t { color: #8fb8a2; flex: none; }
+  .log .d { word-break: break-all; flex: 1; }
+  .log .c { color: #4ade80; flex: none; }
+  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: #e9edef; font-size: 13px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .btn:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+  .btn:active { transform: scale(.97); }
+  .btn.danger { border-color: rgba(220,80,80,.5); color: #ff9a9a; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1a9e66; color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 999px; display: none; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+  textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: #e9edef; font-size: 13px; font-family: inherit; resize: vertical; }
+  textarea::placeholder { color: #7d8f85; }
+  .bug-label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+  .bug-meta { font-size: 12px; color: #8fb8a2; margin-top: 10px; }
+  .bug-status { font-size: 13px; font-weight: 600; min-height: 18px; margin-top: 10px; }
+  .bug-file { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .bug-file span { font-size: 12px; color: #aebac1; }
+  .bug-send { padding: 11px 22px; border: none; border-radius: 10px; background: linear-gradient(135deg, #1a9e66, #0a5c36); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+  .bug-send:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  .bug-send:disabled { opacity: .6; cursor: wait; transform: none; }
+  .bug-note { color: #aebac1; font-size: 13px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div><h1>Ad Shield</h1><p>Settings &nbsp;•&nbsp; <span id="optVersion"></span> &nbsp;•&nbsp; Everything runs on your device — nothing is sent anywhere.</p></div>
+  </header>
+
+  <h2>Filter lists</h2>
+  <div class="card" id="lists"></div>
+
+  <h2>Sites</h2>
+  <div class="card">
+    <div id="sites"></div>
+  </div>
+
+  <h2>Custom filters</h2>
+  <div class="card">
+    <div class="addrow">
+      <input type="text" id="domainInput" placeholder="Block a domain, e.g. ads.example.com">
+      <button class="add" id="addDomain">Block domain</button>
+    </div>
+    <div id="domainList"></div>
+    <div class="addrow">
+      <input type="text" id="selHost" placeholder="Site (leave empty for all sites)">
+      <input type="text" id="selText" placeholder="Hide an element, e.g. .promo-banner">
+      <button class="add" id="addSelector">Hide element</button>
+    </div>
+    <div id="selectorList"></div>
+  </div>
+
+  <h2>Statistics</h2>
+  <div class="statgrid">
+    <div class="stat"><b id="statTotal">0</b><span>blocked in total</span></div>
+    <div class="stat"><b id="statSites">0</b><span>sites with rules</span></div>
+    <div class="stat"><b id="statTop">—</b><span>most blocked domain</span></div>
+  </div>
+
+  <h2>Recent activity <button class="mini" id="clearLog" style="float:right">Clear</button></h2>
+  <div class="card"><div class="log" id="log"></div></div>
+
+  <h2>Report a bug</h2>
+  <div class="card" id="bug-report" style="padding: 16px;">
+    <p class="bug-note">Something not working? Tell me what happened — it takes a minute. No sign-in needed.</p>
+    <label class="bug-label" for="bugWhat">What happened? *</label>
+    <textarea id="bugWhat" rows="4" placeholder="Describe the bug — what went wrong?"></textarea>
+    <label class="bug-label" for="bugSteps">Steps to reproduce (optional)</label>
+    <textarea id="bugSteps" rows="2" placeholder="What did you click or do before it happened?"></textarea>
+    <label class="bug-label" for="bugEmail">Your email (optional)</label>
+    <input type="text" id="bugEmail" placeholder="Only if you want a reply" style="width:100%">
+    <div class="bug-file">
+      <button class="btn" id="bugAttachBtn" type="button">Attach screenshot</button>
+      <span id="bugFileName">No file chosen</span>
+      <input type="file" id="bugFile" accept="image/png,image/jpeg" style="display:none">
+    </div>
+    <p class="bug-meta" id="bugMeta"></p>
+    <div style="margin-top:12px"><button class="bug-send" id="bugSend" type="button">Send bug report</button></div>
+    <p class="bug-status" id="bugStatus"></p>
+  </div>
+
+  <h2>Your data</h2>
+  <div class="btnrow">
+    <button class="btn" id="exportBtn">Export settings</button>
+    <button class="btn" id="importBtn">Import settings</button>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+    <button class="btn danger" id="resetBtn">Reset everything</button>
+  </div>
+
+  <div id="toast"></div>
+  <script src="options.js"></script>
+  <script src="bug-report.js"></script>
+</body>
+</html>
